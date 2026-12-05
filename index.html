@@ -688,6 +688,76 @@
   .faq-acc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:none;align-items:start;}
   @media(max-width:720px){.faq-acc{grid-template-columns:1fr;}}
   #faqs .svc-faq-head{margin-top:0;}
+
+  /* ===== v5: accordion services + mobile compact ===== */
+  .svc-grid{align-items:start;gap:16px;}
+  details.svc-card{display:block;}
+  summary.svc-top{list-style:none;cursor:pointer;position:relative;padding-right:64px;border-bottom:0;}
+  summary.svc-top::-webkit-details-marker{display:none;}
+  summary.svc-top::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:17px;}
+  details.svc-card[open] summary.svc-top{border-bottom:2.5px solid var(--ink);}
+  details.svc-card[open] summary.svc-top::after{content:"–";}
+  @media(max-width:720px){
+    section{padding:34px 0;}
+    .hero{padding:30px 0 26px;}
+    .hero-grid{gap:22px;}
+    .hero-grid h1{font-size:clamp(34px,10.5vw,44px);}
+    .polaroids{max-width:300px;}
+    .sec-head{margin-bottom:18px;}
+    .sec-head h2{font-size:clamp(24px,7vw,30px);}
+    .sec-head .lead{font-size:14.5px;}
+    .proof{padding:26px 0 8px;}
+    .logo-strip{flex-wrap:wrap;justify-content:center;overflow:visible;gap:12px 18px;--ls:.62;padding:4px 0 6px;}
+    .svc-top{padding:16px 60px 16px 18px;}
+    .svc-top h3{font-size:20px;margin-top:4px;}
+    .svc-top .tag{font-size:13.5px;margin-top:4px;}
+    summary.svc-top::after{right:14px;}
+    .svc-body{padding:16px 18px 20px;}
+    .blog-card .bc-desc{font-size:14px;}
+    .wins-band{padding:34px 0;}
+    .wins-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px;}
+    .win-card{padding:14px 12px;}
+    .win-card .val{font-size:clamp(22px,7vw,28px);}
+    .ach-grid{gap:10px;}
+    .final-cta{padding:34px 0;}
+  }
+
+  /* ===== v5b mobile polish ===== */
+  @media(max-width:720px){
+    .polaroids{max-width:280px;aspect-ratio:1/1.52;margin-bottom:6px;}
+    .polaroid.p1{width:60%;}
+    .polaroid.p2{top:38%;width:58%;}
+    .polaroid figcaption{font-size:9.5px;}
+    .hero-sub,.hero p.lead,.hero-grid p{font-size:15.5px;line-height:1.55;}
+    .blog-grid{gap:14px;}
+    .bc-top{padding:14px 18px;}
+    .bc-top h3{font-size:21px;}
+    .bc-body{padding:14px 18px 18px;gap:10px;}
+    .muscles-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+    .muscle-card{padding:14px 14px 16px;}
+    .muscle-card h3{font-size:16px;margin-bottom:4px;}
+    .muscle-card p{font-size:13px;line-height:1.4;}
+    .muscle-card.wide{grid-column:1 / -1;}
+    .exp-card{margin-bottom:0;}
+  }
+
+  /* ===== v6 ===== */
+  .cta-touch{display:flex;flex-direction:column;align-items:center;gap:16px;}
+  .cta-touch .caret{font-size:11px;display:inline-block;transition:transform .15s ease;margin-left:4px;}
+  .cta-touch.open .caret{transform:rotate(180deg);}
+  .cta-menu{display:none;flex-wrap:wrap;justify-content:center;gap:10px;}
+  .cta-touch.open .cta-menu{display:flex;}
+  @media(max-width:720px){
+    .cred-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px;}
+    .cred{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 12px 14px;}
+    .cred .big{font-size:28px;min-width:0;}
+    .cred h3{font-size:13.5px;}
+    .cred p{font-size:11.5px;}
+    .faq-acc summary{font-size:15px;padding:14px 50px 14px 16px;}
+    .faq-acc details p{font-size:14px;padding:0 16px 16px;}
+    .final-cta h2{font-size:clamp(22px,6.5vw,28px);}
+    .final-cta .lead2{font-size:14.5px;}
+  }
 </style>
 </head>
 <body>
@@ -703,7 +773,7 @@
         <div class="touch-menu" id="touchMenu">
           <a class="btn dark" href="https://topmate.io/khushi_lulla/" target="_blank" rel="noopener">Book a call</a>
           <a class="btn" href="mailto:khushiwrites101@gmail.com">Email me</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">LinkedIn profile</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn ghost" href="https://www.instagram.com/ohmykhushie/" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
@@ -1142,19 +1212,19 @@ function renderHome(){
         <div class="eyebrow"><span class="dot"></span>services</div>
         <h2>How I can help you grow with words.</h2>
       </div>
-      <div class="svc-grid"><div class="svc-card"><div class="svc-top"><span class="svc-num">Service 01</span><h3>LinkedIn</h3><p class="tag">Your profile, content, posting and management.</p></div>
+      <div class="svc-grid"><details class="svc-card"><summary class="svc-top"><span class="svc-num">Service 01</span><h3>LinkedIn</h3><p class="tag">Your profile, content, posting and management.</p></summary>
 <div class="svc-body"><p class="d">I rebuild your profile, plan your content, write every post in your voice, publish it and manage the account, so you stay visible without giving up your week.</p><ul class="svc-list"><li>Profile rewrite and positioning that explains what you do in seconds</li><li>I build content strategy, write content and design posts once we align</li><li>Posting, performance tracking and ongoing optimisation</li></ul>
 <div class="svc-proof"><span class="pl">Why should you trust me?</span>Took my own account from <b>2.1K to 41.9K followers</b> with <b>12M+ impressions</b>. For a client, <b>84% of 2.39M+ impressions</b> came from outside his network. Featured by LinkedIn News <b>three times</b>.</div>
-</div></div><div class="svc-card"><div class="svc-top"><span class="svc-num">Service 02</span><h3>AEO/SEO Blogs</h3><p class="tag">Blogs that help you rank higher, including on AI search.</p></div>
+</div></details><details class="svc-card"><summary class="svc-top"><span class="svc-num">Service 02</span><h3>AEO/SEO Blogs</h3><p class="tag">Blogs that help you rank higher, including on AI search.</p></summary>
 <div class="svc-body"><p class="d">I write blogs built around the questions your customers actually ask. Each one is structured so search engines and AI answer tools can understand it, trust it and surface it, giving you traffic that keeps compounding after you publish.</p><ul class="svc-list"><li>Audience question and search intent research</li><li>Answer-first structure, clear headings and FAQ sections</li><li>Blogs that read like a person wrote them, not a keyword filler</li><li>Content you can repurpose into LinkedIn posts and newsletters</li></ul>
 <div class="svc-proof"><span class="pl">Why should you trust me?</span>AI-SEO Writer &amp; Strategist for <b>UK-based B2B and B2C brands</b>, building <b>AEO and GEO</b> content strategies to improve discoverability on AI-driven search.</div>
-</div></div><div class="svc-card"><div class="svc-top"><span class="svc-num">Service 03</span><h3>Writing</h3><p class="tag">Long-form writing that sounds like you and earns attention.</p></div>
+</div></details><details class="svc-card"><summary class="svc-top"><span class="svc-num">Service 03</span><h3>Writing</h3><p class="tag">Long-form writing that sounds like you and earns attention.</p></summary>
 <div class="svc-body"><p class="d">From blogs and website copy to Instagram scripts, LinkedIn posts, articles and books, I take your ideas and turn them into writing that is clear, specific and worth finishing.</p><ul class="svc-list"><li>Blogs, articles and thought-leadership pieces</li><li>Website and landing page copy</li><li>Instagram and short-video scripts</li><li>Ebooks, book chapters and lead magnets</li></ul>
 <div class="svc-proof"><span class="pl">Why should you trust me?</span>Three years inside an agency writing for <b>AI, finance, healthcare, tech, marketing and logistics</b> brands. One carousel I designed crossed <b>224K+ impressions</b>, and a single post earned <b>400+ reposts</b>.</div>
-</div></div><div class="svc-card"><div class="svc-top"><span class="svc-num">Service 04</span><h3>Consulting on LinkedIn Content</h3><p class="tag">A weekly one-hour call where I answer everything.</p></div>
+</div></details><details class="svc-card"><summary class="svc-top"><span class="svc-num">Service 04</span><h3>Consulting on LinkedIn Content</h3><p class="tag">A weekly one-hour call where I answer everything.</p></summary>
 <div class="svc-body"><p class="d">We meet once every week for an hour. You bring your questions, drafts and doubts, and I give you honest, specific feedback so you can run your LinkedIn with confidence and a plan for the week ahead.</p><ul class="svc-list"><li>Weekly 1:1 session, one hour, fully focused on your account</li><li>Draft reviews, hook and topic feedback</li><li>Profile and positioning fixes</li><li>A clear plan for what to post next</li></ul>
 <div class="svc-proof"><span class="pl">Why should you trust me?</span><b>Top 2% creator globally on Favikon</b>, invited to <b>LinkedIn's Bengaluru office</b> as a Top Creator, and I test every tip on my own account before I recommend it.</div>
-</div></div></div>
+</div></details></div>
     </div>
   </section>
 
@@ -1214,6 +1284,80 @@ function renderHome(){
         <div class="eyebrow"><span class="dot"></span>experience</div>
         <h2>Where I've been doing the work.</h2>
       </div>
+      <div class="blog-grid" style="grid-template-columns:1fr;">
+        <div class="blog-card" onclick="showView('experience')">
+          <div class="bc-top"><span class="bc-num mono">Experience</span><h3>Where I've worked</h3></div>
+          <div class="bc-body">
+            <p class="bc-desc">Content strategy, AI-SEO, technical content and ghostwriting, across agencies, research networks and freelance work.</p>
+            <div class="bc-meta"><span class="bc-chip">4 roles</span></div>
+            <div class="bc-cta">See my experience <span class="arrow">→</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow"><span class="dot"></span>the practice</div>
+        <h2>I'm always working on getting better at five things.</h2>
+        <p class="lead">These are the muscles I'm actively training over the next few years, and honestly, the clients I take on are the ones who help me train them, not just the ones who need a content calendar.</p>
+      </div>
+      <div class="muscles-grid">
+        <div class="muscle-card"><span class="num mono">01</span><h3>Sharper judgement</h3><p>Knowing which idea deserves the post, and which doesn't.</p></div>
+        <div class="muscle-card"><span class="num mono">02</span><h3>Idea articulation</h3><p>Saying the smart thing simply, not the simple thing smartly.</p></div>
+        <div class="muscle-card"><span class="num mono">03</span><h3>Observation</h3><p>Noticing the story hiding inside a very normal Tuesday.</p></div>
+        <div class="muscle-card"><span class="num mono">04</span><h3>Imagination</h3><p>Finding an angle nobody else in the niche has used yet.</p></div>
+        <div class="muscle-card wide"><span class="num mono">05</span><h3>Consuming better content</h3><p>So what I write stays worth reading.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faqs">
+    <div class="wrap">
+      <div class="svc-faq-head"><div class="eyebrow"><span class="dot"></span>faqs</div><h3>Questions people ask before we start.</h3></div>
+      <div class="faq-acc"><details><summary>Who do you work with?</summary><p>Founders, executives, creators and subject-matter experts who have real expertise but not enough time to turn it into content. I've worked across AI, finance, healthcare, technology, marketing and logistics, in both B2B and B2C.</p></details><details><summary>If you write my posts, will they sound like me?</summary><p>That's the whole job. I start with a voice and story discovery call, study how you speak and think, and write in that voice. You approve everything before it goes live, and I refine as I learn what you'd actually say.</p></details><details><summary>How soon will I see results?</summary><p>Most accounts start seeing better reach within the first few weeks of consistent, well-written posting, but audience-building compounds over months. One client went from 7.1K to 15.7K followers in 12 months, and another gained 951 followers in just 3 months. I can't promise specific numbers, but I track what works and double down on it.</p></details><details><summary>What's the difference between the LinkedIn service and the consulting?</summary><p>LinkedIn is done-for-you: I write, post and manage. Consulting is for people who want to run their own content: we meet once a week for an hour, and I answer your questions, review your drafts and plan your next week.</p></details><details><summary>Can I combine services?</summary><p>Yes, and most people do. A common mix is LinkedIn management plus AEO/SEO blogs, so your ideas show up both in the feed and in search.</p></details><details><summary>How do I get started and what does it cost?</summary><p>Book a call or email me at khushiwrites101@gmail.com with what you're trying to achieve. Pricing depends on scope and frequency, and I'll send a clear proposal after we talk.</p></details></div>
+    </div>
+  </section>
+
+<div class="final-cta">
+    <div class="checker-strip" style="position:absolute;top:0;left:0;right:0;height:10px;opacity:.35;"></div>
+    <h2>Give your audience a reason to stop, read, and trust your perspective,<br>with a presence that is undeniably worth the scroll.</h2>
+    <p class="lead2">If you've read this far, you already know I'm not going to write you another generic AI post. Let's talk about what your account could actually become.</p>
+    <div class="btn-row">
+      <div class="cta-touch">
+        <button type="button" class="btn dark cta-touch-btn" aria-expanded="false">Get in touch <span class="caret">▾</span></button>
+        <div class="cta-menu">
+          <a class="btn" href="https://topmate.io/khushi_lulla/" target="_blank" rel="noopener">Book a call</a>
+          <a class="btn" href="mailto:khushiwrites101@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://www.instagram.com/ohmykhushie/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><p>KHUSHI LULLA · CONTENT STRATEGY &amp; GHOSTWRITING · MADE FOR PEOPLE WHO HAVE SOMETHING TO SAY</p></footer>
+  `;
+}
+
+/* ============================================================
+   RENDER: CASE STUDY
+   ============================================================ */
+function renderExperiencePage(){
+  return `
+  <div class="wrap"><div style="padding-top:22px;"><a class="back-btn" onclick="showView('home')">← Back to home</a></div></div>
+  <section class="hero" style="padding-top:44px;">
+    <div class="dotfield"></div>
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span>experience</div>
+      <h1>Where I've been doing the work.</h1>
+    </div>
+  </section>
+  <div class="checker-strip blue"></div>
+  <section>
+    <div class="wrap">
       <div class="exp-stack">
       <div class="exp-card">
         <div class="exp-side">
@@ -1267,50 +1411,24 @@ function renderHome(){
       </div>
     </div>
   </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow"><span class="dot"></span>the practice</div>
-        <h2>I'm always working on getting better at five things.</h2>
-        <p class="lead">These are the muscles I'm actively training over the next few years, and honestly, the clients I take on are the ones who help me train them, not just the ones who need a content calendar.</p>
-      </div>
-      <div class="muscles-grid">
-        <div class="muscle-card"><span class="num mono">01</span><h3>Sharper judgement</h3><p>Knowing which idea deserves the post, and which doesn't.</p></div>
-        <div class="muscle-card"><span class="num mono">02</span><h3>Idea articulation</h3><p>Saying the smart thing simply, not the simple thing smartly.</p></div>
-        <div class="muscle-card"><span class="num mono">03</span><h3>Observation</h3><p>Noticing the story hiding inside a very normal Tuesday.</p></div>
-        <div class="muscle-card"><span class="num mono">04</span><h3>Imagination</h3><p>Finding an angle nobody else in the niche has used yet.</p></div>
-        <div class="muscle-card wide"><span class="num mono">05</span><h3>Consuming better content</h3><p>So what I write stays worth reading.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faqs">
-    <div class="wrap">
-      <div class="svc-faq-head"><div class="eyebrow"><span class="dot"></span>faqs</div><h3>Questions people ask before we start.</h3></div>
-      <div class="faq-acc"><details><summary>Who do you work with?</summary><p>Founders, executives, creators and subject-matter experts who have real expertise but not enough time to turn it into content. I've worked across AI, finance, healthcare, technology, marketing and logistics, in both B2B and B2C.</p></details><details><summary>If you write my posts, will they sound like me?</summary><p>That's the whole job. I start with a voice and story discovery call, study how you speak and think, and write in that voice. You approve everything before it goes live, and I refine as I learn what you'd actually say.</p></details><details><summary>How soon will I see results?</summary><p>Most accounts start seeing better reach within the first few weeks of consistent, well-written posting, but audience-building compounds over months. One client went from 7.1K to 15.7K followers in 12 months, and another gained 951 followers in just 3 months. I can't promise specific numbers, but I track what works and double down on it.</p></details><details><summary>What's the difference between the LinkedIn service and the consulting?</summary><p>LinkedIn is done-for-you: I write, post and manage. Consulting is for people who want to run their own content: we meet once a week for an hour, and I answer your questions, review your drafts and plan your next week.</p></details><details><summary>Can I combine services?</summary><p>Yes, and most people do. A common mix is LinkedIn management plus AEO/SEO blogs, so your ideas show up both in the feed and in search.</p></details><details><summary>How do I get started and what does it cost?</summary><p>Book a call or email me at khushiwrites101@gmail.com with what you're trying to achieve. Pricing depends on scope and frequency, and I'll send a clear proposal after we talk.</p></details></div>
-    </div>
-  </section>
-
-<div class="final-cta">
-    <div class="checker-strip" style="position:absolute;top:0;left:0;right:0;height:10px;opacity:.35;"></div>
-    <h2>Give your audience a reason to stop, read, and trust your perspective,<br>with a presence that is undeniably worth the scroll.</h2>
-    <p class="lead2">If you've read this far, you already know I'm not going to write you another generic AI post. Let's talk about what your account could actually become.</p>
+  <div class="final-cta cs-end-cta">
+    <h2>Want an account that reads like this?</h2>
+    <p class="lead2">This is what strategy plus real writing looks like when it's done consistently. If you want the same for your own account, let's talk.</p>
     <div class="btn-row">
-      <a class="btn dark" href="https://topmate.io/khushi_lulla/" target="_blank" rel="noopener">Book a call</a>
-      <a class="btn" href="mailto:khushiwrites101@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">See my LinkedIn</a>
-      <a class="btn ghost" href="https://www.instagram.com/ohmykhushie/" target="_blank" rel="noopener">Instagram</a>
+      <div class="cta-touch">
+        <button type="button" class="btn dark cta-touch-btn" aria-expanded="false">Get in touch <span class="caret">▾</span></button>
+        <div class="cta-menu">
+          <a class="btn" href="https://topmate.io/khushi_lulla/" target="_blank" rel="noopener">Book a call</a>
+          <a class="btn" href="mailto:khushiwrites101@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://www.instagram.com/ohmykhushie/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
     </div>
   </div>
-
-  <footer><p>KHUSHI LULLA · CONTENT STRATEGY &amp; GHOSTWRITING · MADE FOR PEOPLE WHO HAVE SOMETHING TO SAY</p></footer>
-  `;
+  <footer><p>KHUSHI LULLA · CONTENT STRATEGY &amp; GHOSTWRITING · MADE FOR PEOPLE WHO HAVE SOMETHING TO SAY</p></footer>`;
 }
 
-/* ============================================================
-   RENDER: CASE STUDY
-   ============================================================ */
 function fmtP(p){
   // convert simple <b> passthrough + newlines within a stat-list line
   return p.split("\n").map(l=>`<p>${l}</p>`).join("");
@@ -1418,10 +1536,15 @@ function renderCaseStudy(cs){
     <h2>Want an account that reads like this?</h2>
     <p class="lead2">This is what strategy plus real writing looks like when it's done consistently. If you want the same for your own account, let's talk.</p>
     <div class="btn-row">
-      <a class="btn dark" href="https://topmate.io/khushi_lulla/" target="_blank" rel="noopener">Book a call</a>
-      <a class="btn" href="mailto:khushiwrites101@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">See my LinkedIn</a>
-      <a class="btn ghost" href="https://www.instagram.com/ohmykhushie/" target="_blank" rel="noopener">Instagram</a>
+      <div class="cta-touch">
+        <button type="button" class="btn dark cta-touch-btn" aria-expanded="false">Get in touch <span class="caret">▾</span></button>
+        <div class="cta-menu">
+          <a class="btn" href="https://topmate.io/khushi_lulla/" target="_blank" rel="noopener">Book a call</a>
+          <a class="btn" href="mailto:khushiwrites101@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://www.instagram.com/ohmykhushie/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1439,6 +1562,7 @@ function buildApp(){
   CASE_STUDIES.forEach(cs=>{
     html += `<div id="view-${cs.id}" class="cs-view">${renderCaseStudy(cs)}</div>`;
   });
+  html += `<div id="view-experience" class="cs-view">${renderExperiencePage()}</div>`;
   app.innerHTML = html;
 }
 
@@ -1930,10 +2054,15 @@ const BLOG_CTA = `
     <h2>Want writing that sounds like you and earns trust?</h2>
     <p class="lead2">Long-form or LinkedIn, the goal is the same: ideas worth stopping for, in a voice people recognise. Let's talk about yours.</p>
     <div class="btn-row">
-      <a class="btn dark" href="https://topmate.io/khushi_lulla/" target="_blank" rel="noopener">Book a call</a>
-      <a class="btn" href="mailto:khushiwrites101@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">See my LinkedIn</a>
-      <a class="btn ghost" href="https://www.instagram.com/ohmykhushie/" target="_blank" rel="noopener">Instagram</a>
+      <div class="cta-touch">
+        <button type="button" class="btn dark cta-touch-btn" aria-expanded="false">Get in touch <span class="caret">▾</span></button>
+        <div class="cta-menu">
+          <a class="btn" href="https://topmate.io/khushi_lulla/" target="_blank" rel="noopener">Book a call</a>
+          <a class="btn" href="mailto:khushiwrites101@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://www.instagram.com/ohmykhushie/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
     </div>
   </div>
   <footer><p>KHUSHI LULLA · CONTENT STRATEGY &amp; GHOSTWRITING · MADE FOR PEOPLE WHO HAVE SOMETHING TO SAY</p></footer>`;
@@ -2044,10 +2173,15 @@ function renderLinkedInPage(){
     <h2>Want an account that reads like this?</h2>
     <p class="lead2">This is what strategy plus real writing looks like when it's done consistently. If you want the same for your own account, let's talk.</p>
     <div class="btn-row">
-      <a class="btn dark" href="https://topmate.io/khushi_lulla/" target="_blank" rel="noopener">Book a call</a>
-      <a class="btn" href="mailto:khushiwrites101@gmail.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">See my LinkedIn</a>
-      <a class="btn ghost" href="https://www.instagram.com/ohmykhushie/" target="_blank" rel="noopener">Instagram</a>
+      <div class="cta-touch">
+        <button type="button" class="btn dark cta-touch-btn" aria-expanded="false">Get in touch <span class="caret">▾</span></button>
+        <div class="cta-menu">
+          <a class="btn" href="https://topmate.io/khushi_lulla/" target="_blank" rel="noopener">Book a call</a>
+          <a class="btn" href="mailto:khushiwrites101@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/khushilulla/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://www.instagram.com/ohmykhushie/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
     </div>
   </div>
   <footer><p>KHUSHI LULLA · CONTENT STRATEGY &amp; GHOSTWRITING · MADE FOR PEOPLE WHO HAVE SOMETHING TO SAY</p></footer>`;
@@ -2103,22 +2237,41 @@ function renderLinkedInPage(){
       f.classList.remove("wiggle");void f.offsetWidth;f.classList.add("wiggle");
       return;
     }
-    const a=e.target.closest('a[href^="mailto:"]');
-    if(!a) return;
-    e.preventDefault();
-    const u=new URL(a.getAttribute("href"));
-    const to=u.pathname, subj=u.searchParams.get("subject")||"";
-    const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if(isMobile){window.location.href=a.getAttribute("href");return;}
-    const g="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(to)+(subj?"&su="+encodeURIComponent(subj):"");
-    const w=window.open(g,"_blank","noopener");
-    if(!w){
-      try{navigator.clipboard.writeText(to);}catch(_){}
-      alert("Email: "+to+" (copied)");
-    }
   });
   document.addEventListener("keydown",function(e){
     if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("polaroid")){e.preventDefault();e.target.click();}
+  });
+})();
+
+/* CTA get-in-touch toggle (v6) */
+document.addEventListener("click",function(e){
+  const b=e.target.closest(".cta-touch-btn");
+  document.querySelectorAll(".cta-touch.open").forEach(t=>{if(!b||t!==b.closest(".cta-touch"))t.classList.remove("open");});
+  if(b){const t=b.closest(".cta-touch");const o=t.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");}
+});
+
+/* Email links (v7): Gmail compose on desktop, native mail app on phones; address copied + shown */
+(function(){
+  const EMAIL="khushiwrites101@gmail.com";
+  const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const gmail="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(EMAIL);
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
+    if(!mobile){a.setAttribute("href",gmail);a.setAttribute("target","_blank");a.setAttribute("rel","noopener");}
+    a.setAttribute("data-email","1");
+  });
+  function toast(){
+    let t=document.getElementById("mailToast");
+    if(!t){t=document.createElement("div");t.id="mailToast";
+      t.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;background:#171410;color:#faf6ea;padding:12px 18px;border-radius:14px;font:600 14px/1.4 Inter,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);max-width:90vw;text-align:center;";
+      document.body.appendChild(t);}
+    t.textContent="Email: "+EMAIL+" (copied)";t.style.display="block";
+    clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display="none";},3500);
+  }
+  document.addEventListener("click",function(e){
+    const a=e.target.closest("a[data-email]");
+    if(!a) return;
+    try{navigator.clipboard.writeText(EMAIL).catch(function(){});}catch(_){}
+    toast();
   });
 })();
 </script>
